@@ -1,0 +1,59 @@
+# QDM-Emotion Configuration
+# All hyperparameters in one place
+
+data:
+  iemocap_root: "data/IEMOCAP_full_release"
+  processed_dir: "data/processed"
+  # Standard 4-class: merge happy+excited -> happy
+  emotions: ["happy", "sad", "angry", "neutral"]
+  num_classes: 4
+  # Leave-one-session-out CV
+  num_sessions: 5
+
+features:
+  # Audio: eGeMAPSv02 via openSMILE (88-dim handcrafted acoustic features)
+  audio_model: "egemapsv02"
+  audio_dim: 88
+  audio_max_length: 160000  # 10 seconds at 16kHz
+
+  # Text: RoBERTa-base [CLS] embedding (768-dim, frozen)
+  text_model: "roberta-base"
+  text_dim: 768
+
+  # Visual: OpenFace 2.0 Action Units, 17 AUs aggregated to 68-dim
+  
+  visual_dim: 68  # dimension after visual encoder
+
+model:
+  # Modality MLP heads
+  hidden_dim: 256
+  hidden_dim2: 128
+  dropout: 0.3
+  num_modalities: 3  # audio, visual, text
+
+  # Density matrix
+  use_learned_phases: true  # d=4 > M=3, so learned phases needed
+  phase_init: "uniform"     # uniform random in [0, 2pi)
+
+loss:
+  lambda_class: 1.0
+  lambda_agree: 0.1
+  lambda_reg: 0.01
+  coherence_max: 2.0  # soft cap for L_reg
+
+training:
+  batch_size: 32
+  epochs: 100
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  patience: 15          # early stopping
+  scheduler: "cosine"
+  warmup_epochs: 5
+  seed: 42
+
+evaluation:
+  # Annotator disagreement thresholds
+  ambivalence_threshold: 0.34   # tau_1 from paper
+  mc_dropout_passes: 30         # for MC Dropout baseline
+  ensemble_size: 5              # for Deep Ensemble baseline
+  bootstrap_iterations: 1000    # for confidence intervals

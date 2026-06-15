@@ -1,0 +1,149 @@
+# Data (IEMOCAP licensed; cannot redistribute)
+data/
+*.pkl
+*.npy
+*.wav
+*.mp4
+*.avi
+
+# Trained checkpoints
+checkpoints/
+checkpoints_*/
+*.pt
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+qdm-e-env/
+venv/
+.venv/
+env/
+*.egg-info/
+
+# Jupyter
+Untitled*.ipynb
+*.ipynb_checkpoints/
+
+# Logs and results
+*.log
+ablation_results.json
+training_*.log
+ablation_eval.log
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.spl
+paper/*.xopp
+paper/*.pdf
+
+# Source tarballs and binaries
+*.zip
+*.tar.gz
+*.tar.bz2
+*.deb
+*.rpm
+
+# External tool source trees (not part of our codebase)
+OpenFace/
+OpenFace*/
+openface*/
+dlib*/
+dlib-*/
+opencv-*/
+
+# Local-only preprocessing scripts (not part of published pipeline)
+align_audio_features.py
+align_text_features.py
+align_visual_features.py
+align_visual_features_path1.py
+extract_annotator_labels.py
+extract_annotator_labels_v2.py
+extract_openface_cropped.sh
+build_manifest.py
+convert_to_processed.py
+convert_to_processed_v2.py
+qdm_splits.py
+several.py
+run-opencode.sh
+requirements_backup.txt
+requirements_pinned.txt
+tests/
+
+# Figures: kept locally, included with paper via tex source
+paper/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Old/backup files
+*.bak
+*.orig
+*~
+
+# Misc
+4.12.0.zip
+
+# Orphaned venv accidentally created inside qdm/ package
+qdm/bin/
+qdm/lib/
+qdm/lib64
+qdm/include/
+qdm/etc/
+qdm/share/
+qdm/pyvenv.cfg
+qdm/data/
+
+# Old/backup code files
+*.bak
+*_old.py
+*_v1.py
+metrics_old.py
+
+# Run logs that ended up in source tree
+qdm/utils/eval_run3.log
+
+# Jupyter notebooks in source
+qdm/**/*.ipynb
+
+# Notebook artifacts
+.ipynb_checkpoints/
+
+# Final catchall for orphaned venv files inside qdm/ package
+bin/python*
+bin/pip*
+bin/activate*
+pyvenv.cfg
+include/
+share/
+lib/python*/
+
+# Absolute paths for the orphaned venv inside qdm/ package
+/qdm/bin/
+/qdm/include/
+/qdm/lib/
+/qdm/lib64
+/qdm/share/
+/qdm/etc/
+/qdm/pyvenv.cfg
+/qdm/data/
+/qdm/__pycache__/
